@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "platforms": ["GPL571"],
+  "endpoint": "Pathologic complete response after neoadjuvant treatment, as submitted in ch1/pcr.",
+  "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41998/matrix/GSE41998_series_matrix.txt.gz",
+  "sources": {
+    "geo_series": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE41998",
+      "locator": "Summary and Overall design (pretreatment sample collection)"
+    },
+    "geo_matrix": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41998/matrix/GSE41998_series_matrix.txt.gz",
+      "locator": "Series design, Sample characteristics ch1, sample data processing and ID_REF table"
+    },
+    "geo_pcr_yes": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1030315",
+      "locator": "Characteristics, pcr: Yes"
+    },
+    "geo_pcr_no": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1030248",
+      "locator": "Characteristics, pcr: No"
+    },
+    "publication": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23340299/",
+      "locator": "Horak et al., study description and pCR endpoint"
+    }
+  },
+  "rules": {
+    "pcr_binary": {
+      "aliases": ["ch1/pcr"],
+      "transform": "lookup",
+      "values": {"yes": "1", "no": "0"},
+      "role": "outcome",
+      "evidence": ["geo_series", "geo_matrix", "geo_pcr_yes", "geo_pcr_no", "publication"]
+    },
+    "er_status": {
+      "aliases": ["ch1/er"],
+      "transform": "lookup",
+      "values": {"positive": "positive", "negative": "negative"},
+      "role": "baseline_candidate",
+      "evidence": ["geo_matrix", "geo_pcr_yes", "geo_pcr_no"]
+    },
+    "pr_status": {
+      "aliases": ["ch1/pr"],
+      "transform": "lookup",
+      "values": {"positive": "positive", "negative": "negative"},
+      "role": "baseline_candidate",
+      "evidence": ["geo_matrix", "geo_pcr_yes", "geo_pcr_no"]
+    },
+    "her2_status": {
+      "aliases": ["ch1/her2stat"],
+      "transform": "lookup",
+      "values": {"positive": "positive", "negative": "negative"},
+      "role": "baseline_candidate",
+      "evidence": ["geo_matrix", "geo_pcr_yes", "geo_pcr_no"]
+    }
+  },
+  "raw_only": {
+    "ch1/pcrrcb1": {
+      "column": "pcrrcb1_raw",
+      "role": "secondary_outcome",
+      "reason": "Separate response endpoint as submitted. Preserved without recoding and excluded from baseline predictors.",
+      "evidence": ["geo_matrix"]
+    }
+  },
+  "excluded": {
+    "ch1/ac response": "Response measured after treatment started.",
+    "ch1/her2": "Alternate HER2 coding. The profile uses her2stat.",
+    "ch1/treatment arm": "Treatment assignment is outside the baseline feature mapping.",
+    "ch1/age": "Outside the MVP mapping.",
+    "ch1/basetms": "Outside the MVP mapping.",
+    "ch1/gender": "Outside the MVP mapping.",
+    "ch1/mnssl": "Outside the MVP mapping.",
+    "ch1/specimen name": "Source identifier. The export joins on GSM accession."
+  }
+}

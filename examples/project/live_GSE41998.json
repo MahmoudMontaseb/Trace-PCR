@@ -1,0 +1,680 @@
+{
+  "schema_version": "2.0",
+  "producer": "TRACE-pCR Intake",
+  "input": {
+    "file": "GSE41998_series_matrix.txt.gz",
+    "sha256": "2199e27f41415f4089f97c77c6d38d0c71cbcc6fe464c7bf9d771eb25b2ea4c2",
+    "format": "geo_series_matrix",
+    "compression": "gzip",
+    "geo_series_last_update": [
+      "Jun 06 2022"
+    ],
+    "geo_series_matrix_reference": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41998/matrix/GSE41998_series_matrix.txt.gz"
+  },
+  "model_execution_authorized": false,
+  "agent": {
+    "model": "openai/gpt-oss-20b",
+    "response_mode": "live_groq",
+    "transport": "mcp_stdio",
+    "tool_calls": [
+      "inspect_input",
+      "study_metadata",
+      "lookup_evidence",
+      "request_field_description",
+      "submit_mapping"
+    ],
+    "tool_log": [
+      {
+        "tool": "inspect_input",
+        "kind": "mcp_stdio",
+        "arguments": {},
+        "status": "returned",
+        "result": {
+          "status": "INSPECTED",
+          "study_id": "GSE41998",
+          "format": "geo_series_matrix",
+          "sample_count": 279,
+          "expression": {
+            "feature_count": 22277,
+            "missing_cells": 0
+          },
+          "code_counts": {
+            "ch1/pcr": {
+              "No": 184,
+              "Yes": 69,
+              "0": 20,
+              "field_absent": 6
+            },
+            "ch1/er": {
+              "negative": 171,
+              "positive": 108,
+              "field_absent": 0
+            },
+            "ch1/pr": {
+              "negative": 179,
+              "positive": 99,
+              "UNKNOWN": 1,
+              "field_absent": 0
+            },
+            "ch1/her2stat": {
+              "positive": 28,
+              "negative": 251,
+              "field_absent": 0
+            }
+          },
+          "reviewed_profile_sha256": "c90da66259dc4bed0622d101a8ed4d77b0dc27e049ca8d6fc209cc8139add994",
+          "reviewed_alias_matches": {
+            "pcr_binary": "ch1/pcr",
+            "er_status": "ch1/er",
+            "pr_status": "ch1/pr",
+            "her2_status": "ch1/her2stat"
+          },
+          "fields_with_unresolved_codes": [
+            "ch1/pcr",
+            "ch1/pr"
+          ],
+          "documented_sample_count": null
+        }
+      },
+      {
+        "tool": "study_metadata",
+        "kind": "mcp_stdio",
+        "arguments": {
+          "detailed": false
+        },
+        "status": "returned",
+        "result": {
+          "status": "reviewed",
+          "study_id": "GSE41998",
+          "documented_sample_count": null,
+          "reviewed_targets": [
+            "er_status",
+            "her2_status",
+            "pcr_binary",
+            "pr_status"
+          ]
+        }
+      },
+      {
+        "tool": "lookup_evidence",
+        "kind": "mcp_stdio",
+        "arguments": {
+          "code": "No",
+          "field": "ch1/pcr"
+        },
+        "status": "returned",
+        "result": {
+          "status": "reviewed",
+          "target": "pcr_binary",
+          "mapped_value": "0",
+          "references": {
+            "geo_series": {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE41998",
+              "locator": "Summary and Overall design (pretreatment sample collection)"
+            },
+            "geo_matrix": {
+              "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41998/matrix/GSE41998_series_matrix.txt.gz",
+              "locator": "Series design, Sample characteristics ch1, sample data processing and ID_REF table"
+            },
+            "geo_pcr_yes": {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1030315",
+              "locator": "Characteristics, pcr: Yes"
+            },
+            "geo_pcr_no": {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1030248",
+              "locator": "Characteristics, pcr: No"
+            },
+            "publication": {
+              "url": "https://pubmed.ncbi.nlm.nih.gov/23340299/",
+              "locator": "Horak et al., study description and pCR endpoint"
+            }
+          }
+        }
+      },
+      {
+        "tool": "request_field_description",
+        "kind": "function",
+        "arguments": {
+          "field": "ch1/pcr",
+          "code": "0",
+          "question": "Is code '0' in ch1/pcr equivalent to 'No' for pcr_binary?"
+        },
+        "status": "recorded"
+      },
+      {
+        "tool": "submit_mapping",
+        "kind": "function",
+        "arguments": {
+          "links": [
+            "pcr_binary=ch1/pcr",
+            "er_status=ch1/er",
+            "pr_status=ch1/pr",
+            "her2_status=ch1/her2stat"
+          ]
+        },
+        "status": "recorded_for_python_validation"
+      }
+    ],
+    "proposed_mappings": {
+      "pcr_binary": "ch1/pcr",
+      "er_status": "ch1/er",
+      "pr_status": "ch1/pr",
+      "her2_status": "ch1/her2stat"
+    },
+    "evidence_requests": [
+      {
+        "field": "ch1/pcr",
+        "code": "0",
+        "question": "Is code '0' in ch1/pcr equivalent to 'No' for pcr_binary?"
+      }
+    ],
+    "run_issues": []
+  },
+  "status": "REVIEW",
+  "study_id": "GSE41998",
+  "platforms": [
+    "GPL571"
+  ],
+  "study_description": {
+    "title": [
+      "Biomarker analysis of neoadjuvant Doxorubicin/Cyclophosphamide followed by Ixabepilone or Paclitaxel in early-stage breast cancer"
+    ],
+    "summary": [
+      "A randomized, open-label, multicenter, phase II trial (NCT00455533) enrolled previously untreated women with histologically-confirmed primary invasive breast adenocarcinoma (T2–3, N0–3, M0, tumor size ≥2.0 cm), regardless of hormone receptor or HER2 expression status. Patients received sequential neoadjuvant therapy starting with 4 cycles of AC (doxorubicin 60 mg/m2 intravenously and cyclophosphamide 600 mg/m2 intravenously) given every 3 weeks, followed by 1:1 randomization to either ixabepilone (40 mg/m2 3-hour infusion) every 3 weeks for 4 cycles, or paclitaxel (80 mg/m2 1-hour infusion) weekly for 12 weeks.",
+      "Fresh tumor biopsies at screening were a mandatory prerequisite for study entry for biomarker analyses. Gene expression profiling was performed by Affymetrix GeneChip to determine if pre-specified gene models could distinguish between the clinical activity of two microtubule stabilizing agents, ixabepilone and paclitaxel."
+    ],
+    "overall_design": [
+      "Three core needle tumor tissue biopsies were obtained from all subjects before neoadjuvant therapy with AC and immediately combined in RNAlater® solution for subsequent RNA extraction, cRNA labeling and gene expression profiling.  Pre-specified gene models were tested for their capacity to distinguish pathologic complete response rates between the AC followed by ixabepilone versus the AC followed by paclitaxel treatment regimens.",
+      "All samples were collected prior to treatment.  All subject received cyclophosphamide/doxorubicin (AC) prior to randomization to either Ixabepilone or Paclitaxel."
+    ],
+    "type": [
+      "Expression profiling by array"
+    ],
+    "pubmed_id": [
+      "23340299"
+    ],
+    "last_update_date": [
+      "Jun 06 2022"
+    ],
+    "source": []
+  },
+  "endpoint_definition": "Pathologic complete response after neoadjuvant treatment, as submitted in ch1/pcr.",
+  "source_processing": [
+    "RMA background correction and normalization using R (v.2.8.1) and affy package (v.1.20.2)",
+    "RMA background correction and normalization using R (v.2.8.1) and affy package (v.1.20.2)."
+  ],
+  "profile_version": 2,
+  "profile_sha256": "c90da66259dc4bed0622d101a8ed4d77b0dc27e049ca8d6fc209cc8139add994",
+  "documented_sample_count": null,
+  "source_fields": {
+    "ch1/ac response": {
+      "present_samples": 279
+    },
+    "ch1/age": {
+      "present_samples": 279
+    },
+    "ch1/basetms": {
+      "present_samples": 279
+    },
+    "ch1/er": {
+      "present_samples": 279
+    },
+    "ch1/gender": {
+      "present_samples": 279
+    },
+    "ch1/her2": {
+      "present_samples": 279
+    },
+    "ch1/her2stat": {
+      "present_samples": 279
+    },
+    "ch1/mnssl": {
+      "present_samples": 279
+    },
+    "ch1/pcr": {
+      "present_samples": 273
+    },
+    "ch1/pcrrcb1": {
+      "present_samples": 273
+    },
+    "ch1/pr": {
+      "present_samples": 279
+    },
+    "ch1/specimen name": {
+      "present_samples": 279
+    },
+    "ch1/treatment arm": {
+      "present_samples": 279
+    }
+  },
+  "evidence": {
+    "geo_series": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE41998",
+      "locator": "Summary and Overall design (pretreatment sample collection)"
+    },
+    "geo_matrix": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41998/matrix/GSE41998_series_matrix.txt.gz",
+      "locator": "Series design, Sample characteristics ch1, sample data processing and ID_REF table"
+    },
+    "geo_pcr_yes": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1030315",
+      "locator": "Characteristics, pcr: Yes"
+    },
+    "geo_pcr_no": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1030248",
+      "locator": "Characteristics, pcr: No"
+    },
+    "publication": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23340299/",
+      "locator": "Horak et al., study description and pCR endpoint"
+    }
+  },
+  "applied_mappings": {
+    "pcr_binary": {
+      "source_field": "ch1/pcr",
+      "aliases": [
+        "ch1/pcr"
+      ],
+      "transform": "lookup",
+      "values": {
+        "yes": "1",
+        "no": "0"
+      },
+      "role": "outcome",
+      "evidence": [
+        "geo_series",
+        "geo_matrix",
+        "geo_pcr_yes",
+        "geo_pcr_no",
+        "publication"
+      ]
+    },
+    "er_status": {
+      "source_field": "ch1/er",
+      "aliases": [
+        "ch1/er"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "geo_pcr_yes",
+        "geo_pcr_no"
+      ]
+    },
+    "pr_status": {
+      "source_field": "ch1/pr",
+      "aliases": [
+        "ch1/pr"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "geo_pcr_yes",
+        "geo_pcr_no"
+      ]
+    },
+    "her2_status": {
+      "source_field": "ch1/her2stat",
+      "aliases": [
+        "ch1/her2stat"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "geo_pcr_yes",
+        "geo_pcr_no"
+      ]
+    }
+  },
+  "rejected_proposals": {},
+  "intentionally_excluded": {
+    "ch1/ac response": "Response measured after treatment started.",
+    "ch1/her2": "Alternate HER2 coding. The profile uses her2stat.",
+    "ch1/treatment arm": "Treatment assignment is outside the baseline feature mapping.",
+    "ch1/age": "Outside the MVP mapping.",
+    "ch1/basetms": "Outside the MVP mapping.",
+    "ch1/gender": "Outside the MVP mapping.",
+    "ch1/mnssl": "Outside the MVP mapping.",
+    "ch1/specimen name": "Source identifier. The export joins on GSM accession."
+  },
+  "raw_only_fields": {
+    "ch1/pcrrcb1": {
+      "column": "pcrrcb1_raw",
+      "role": "secondary_outcome",
+      "reason": "Separate response endpoint as submitted. Preserved without recoding and excluded from baseline predictors.",
+      "evidence": [
+        "geo_matrix"
+      ]
+    }
+  },
+  "baseline_predictor_candidates": [
+    "er_status",
+    "pr_status",
+    "her2_status"
+  ],
+  "raw_columns_from": {
+    "pcr_binary": "ch1/pcr",
+    "er_status": "ch1/er",
+    "pr_status": "ch1/pr",
+    "her2_status": "ch1/her2stat"
+  },
+  "unmapped_fields": [],
+  "unresolved_values": [
+    {
+      "sample_id": "GSM1030079",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": null,
+      "reason": "review_field_absent"
+    },
+    {
+      "sample_id": "GSM1030080",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": null,
+      "reason": "review_field_absent"
+    },
+    {
+      "sample_id": "GSM1030081",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": null,
+      "reason": "review_field_absent"
+    },
+    {
+      "sample_id": "GSM1030082",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": null,
+      "reason": "review_field_absent"
+    },
+    {
+      "sample_id": "GSM1030083",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": null,
+      "reason": "review_field_absent"
+    },
+    {
+      "sample_id": "GSM1030084",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": null,
+      "reason": "review_field_absent"
+    },
+    {
+      "sample_id": "GSM1030092",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030122",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030127",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030144",
+      "field": "pr_status",
+      "source_field": "ch1/pr",
+      "raw": "UNKNOWN",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030161",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030166",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030184",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030192",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030193",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030194",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030198",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030222",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030236",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030240",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030262",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030288",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030297",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030312",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030332",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030339",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    },
+    {
+      "sample_id": "GSM1030348",
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "raw": "0",
+      "reason": "review_unrecognized_code"
+    }
+  ],
+  "review_questions": [
+    {
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "code": null,
+      "reason": "review_field_absent",
+      "sample_ids": [
+        "GSM1030079",
+        "GSM1030080",
+        "GSM1030081",
+        "GSM1030082",
+        "GSM1030083",
+        "GSM1030084"
+      ],
+      "question": "Can the submitter supply ch1/pcr for these 6 GSMs with no field, or confirm why it is absent?"
+    },
+    {
+      "field": "pcr_binary",
+      "source_field": "ch1/pcr",
+      "code": "0",
+      "reason": "review_unrecognized_code",
+      "sample_ids": [
+        "GSM1030092",
+        "GSM1030122",
+        "GSM1030127",
+        "GSM1030161",
+        "GSM1030166",
+        "GSM1030184",
+        "GSM1030192",
+        "GSM1030193",
+        "GSM1030194",
+        "GSM1030198",
+        "GSM1030222",
+        "GSM1030236",
+        "GSM1030240",
+        "GSM1030262",
+        "GSM1030288",
+        "GSM1030297",
+        "GSM1030312",
+        "GSM1030332",
+        "GSM1030339",
+        "GSM1030348"
+      ],
+      "question": "What does '0' mean for ch1/pcr in the submitter's codebook for these 20 GSMs?"
+    },
+    {
+      "field": "pr_status",
+      "source_field": "ch1/pr",
+      "code": "UNKNOWN",
+      "reason": "review_unrecognized_code",
+      "sample_ids": [
+        "GSM1030144"
+      ],
+      "question": "What does 'UNKNOWN' mean for ch1/pr in the submitter's codebook for these 1 GSMs?"
+    }
+  ],
+  "review_requests": [
+    "Can the submitter supply ch1/pcr for these 6 GSMs with no field, or confirm why it is absent?",
+    "What does '0' mean for ch1/pcr in the submitter's codebook for these 20 GSMs?",
+    "What does 'UNKNOWN' mean for ch1/pr in the submitter's codebook for these 1 GSMs?",
+    "Is code '0' in ch1/pcr equivalent to 'No' for pcr_binary?"
+  ],
+  "pcr_raw_counts": {
+    "<field absent>": 6,
+    "No": 184,
+    "Yes": 69,
+    "0": 20
+  },
+  "checks": {
+    "sample_count": 279,
+    "feature_count": 22277,
+    "sample_ids_same_order_in_outputs": true,
+    "sample_id_sets_match_source_and_outputs": true,
+    "exports_verified": true,
+    "input_metadata_reordered_by_gsm": false,
+    "unique_sample_ids": true,
+    "unique_feature_ids": true,
+    "expression_missing_cells": 0
+  },
+  "transformations": [
+    {
+      "action": "Join sample characteristics to expression columns by GSM accession",
+      "source": "input: !Sample_geo_accession and ID_REF header"
+    },
+    {
+      "action": "Extract characteristic tokens and preserve their original case and code",
+      "source": "input: !Sample_characteristics_ch*"
+    },
+    {
+      "action": "Trim and case-fold for evidence-backed lookups only",
+      "source": "applied_mappings"
+    },
+    {
+      "action": "Copy probe identifiers and expression values in original order into a gzip TSV",
+      "source": "input: Series Matrix expression table"
+    }
+  ],
+  "deferred_until_after_split": [
+    "scaling",
+    "learned imputation",
+    "learned batch correction",
+    "learned feature selection"
+  ],
+  "deferred_fit_scope": "Fit on the training split only. Apply the fitted parameters to held-out data.",
+  "files": {
+    "samples.tsv": {
+      "sha256": "0a7bf67fda3d1ad1a6e9605551f238e14bb21991f62a319c7342ec184e53ea3a"
+    },
+    "expression.tsv.gz": {
+      "sha256": "29e0695d73d3d4b18a5d54e7bca153c7886447dfba5cbd22d5977366127ccd90"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+!Series_geo_accession	GSE980001
+!Series_title	Baseline biopsy of breast carcinoma before neoadjuvant chemotherapy
+!Series_type	Expression profiling by array
+!Sample_geo_accession	GSM11	GSM12
+!Sample_organism_ch1	Homo sapiens	Homo sapiens
+!Sample_data_processing	log2 RMA	log2 RMA
+!Sample_platform_id	GPL99	GPL99
+!Sample_characteristics_ch1	Subject number: A	Subject number: B
+!Sample_characteristics_ch1	Pathological complete response: 1	Pathological complete response: 2
+!series_matrix_table_begin
+ID_REF	GSM12	GSM11
+a	1	3
+b	2	4
+!series_matrix_table_end

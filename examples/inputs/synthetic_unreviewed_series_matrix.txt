@@ -1,0 +1,11 @@
+!Series_geo_accession	"GSE999999999"
+!Series_title	"SYNTHETIC FIXTURE: no reviewed dictionary"
+!Series_summary	"Invented accessions, outcome codes and expression values for an intake test."
+!Sample_geo_accession	"GSM9000001"	"GSM9000002"
+!Sample_platform_id	"GPL999999999"	"GPL999999999"
+!Sample_characteristics_ch1	"posttherapy outcome: A"	"posttherapy outcome: B"
+!series_matrix_table_begin
+"ID_REF"	"GSM9000002"	"GSM9000001"
+"probe_demo_1"	1.1000	2.2
+"probe_demo_2"	3e-2	4.4
+!series_matrix_table_end

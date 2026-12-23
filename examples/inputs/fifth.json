@@ -1,0 +1,21 @@
+{
+  "study": "GSE980001",
+  "platform": "GPL99",
+  "source": "Synthetic protocol v1, endpoint table, 1 = pCR and 2 = residual disease",
+  "endpoint_definition": "No residual invasive cancer in breast and nodes",
+  "identity_evidence": "Synthetic subject registry",
+  "timing_evidence": "Baseline biopsy per design",
+  "normalization": "RMA",
+  "namespace": "GPL99 probes",
+  "scale": "log2",
+  "patient_namespace": "synthetic registry",
+  "treatment": "NAC",
+  "baseline_only": true,
+  "overlap_checked": true,
+  "patient": "ch1/subject number",
+  "outcome": "ch1/pathological complete response",
+  "pcr_binary": {
+    "1": 1,
+    "2": 0
+  }
+}

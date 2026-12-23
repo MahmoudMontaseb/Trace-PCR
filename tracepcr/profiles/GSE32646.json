@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "platforms": [
+    "GPL570"
+  ],
+  "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32646/matrix/GSE32646_series_matrix.txt.gz",
+  "endpoint": "Study-submitted pathological response after neoadjuvant P-FEC, in ch1/pathologic response pcr ncr. The study distinguishes complete response (pCR) and non-complete response (nCR).",
+  "sources": {
+    "geo_series": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE32646",
+      "locator": "Study design and reported pathological response"
+    },
+    "geo_matrix": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32646/matrix/GSE32646_series_matrix.txt.gz",
+      "locator": "Sample characteristics ch1, data processing and ID_REF table"
+    },
+    "supervisor_mapping": {
+      "file": "TRACE-pCR-main.zip!/TRACE-pCR-main/pCR_data_package/label_mapping_report.csv",
+      "locator": "Rows for GSE32646 covering pCR and pathology receptor legends"
+    }
+  },
+  "rules": {
+    "pcr_binary": {
+      "aliases": [
+        "ch1/pathologic response pcr ncr"
+      ],
+      "transform": "lookup",
+      "values": {
+        "pcr": "1",
+        "ncr": "0"
+      },
+      "role": "outcome",
+      "evidence": [
+        "geo_matrix",
+        "supervisor_mapping"
+      ]
+    },
+    "er_status": {
+      "aliases": [
+        "ch1/er status ihc"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "supervisor_mapping"
+      ]
+    },
+    "pr_status": {
+      "aliases": [
+        "ch1/pr status ihc"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "supervisor_mapping"
+      ]
+    },
+    "her2_status": {
+      "aliases": [
+        "ch1/her2 status fish"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "supervisor_mapping"
+      ]
+    }
+  },
+  "excluded": {
+    "ch1/age": "Outside the reviewed pathology and expression feature set.",
+    "ch1/clinical stage": "Outside the reviewed pathology and expression feature set.",
+    "ch1/clinical t stage": "Outside the reviewed pathology and expression feature set.",
+    "ch1/histological grade": "Outside the reviewed pathology and expression feature set.",
+    "ch1/lymph node status": "Outside the reviewed pathology and expression feature set.",
+    "ch1/tissue": "Outside the reviewed pathology and expression feature set."
+  }
+}

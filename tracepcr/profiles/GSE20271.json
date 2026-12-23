@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "platforms": [
+    "GPL96"
+  ],
+  "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20271/matrix/GSE20271_series_matrix.txt.gz",
+  "endpoint": "Study-submitted pathological response after neoadjuvant chemotherapy, in ch1/pcr or rd.",
+  "documented_sample_count": 178,
+  "sources": {
+    "geo_series": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20271",
+      "locator": "Study design and reported pathological response"
+    },
+    "geo_matrix": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20271/matrix/GSE20271_series_matrix.txt.gz",
+      "locator": "Sample characteristics ch1, data processing and ID_REF table"
+    },
+    "geo_sample_export": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20271&targ=gsm&form=text&view=full",
+      "locator": "Official SOFT sample exports with raw characteristics and probe tables"
+    },
+    "supervisor_mapping": {
+      "file": "TRACE-pCR-main.zip!/TRACE-pCR-main/pCR_data_package/label_mapping_report.csv",
+      "locator": "Rows for GSE20271 covering pCR and pathology receptor legends"
+    }
+  },
+  "rules": {
+    "pcr_binary": {
+      "aliases": [
+        "ch1/pcr or rd"
+      ],
+      "transform": "lookup",
+      "values": {
+        "pcr": "1",
+        "rd": "0"
+      },
+      "role": "outcome",
+      "evidence": [
+        "geo_sample_export",
+        "supervisor_mapping"
+      ]
+    },
+    "er_status": {
+      "aliases": [
+        "ch1/er status"
+      ],
+      "transform": "lookup",
+      "values": {
+        "p": "positive",
+        "n": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_sample_export",
+        "supervisor_mapping"
+      ]
+    },
+    "pr_status": {
+      "aliases": [
+        "ch1/pr status"
+      ],
+      "transform": "lookup",
+      "values": {
+        "p": "positive",
+        "n": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_sample_export",
+        "supervisor_mapping"
+      ]
+    },
+    "her2_status": {
+      "aliases": [
+        "ch1/her 2 status"
+      ],
+      "transform": "lookup",
+      "values": {
+        "p": "positive",
+        "n": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_sample_export",
+        "supervisor_mapping"
+      ]
+    }
+  },
+  "excluded": {
+    "ch1/dlda30 score": "Expression-derived response proxy. Excluded from every candidate feature list.",
+    "ch1/dlda30 pred (1=pcr, 0=rd)": "Expression-derived response proxy. Excluded from every candidate feature list.",
+    "ch1/post chemo size": "Post-treatment field. Excluded from baseline predictors.",
+    "ch1/post chemo size cm": "Post-treatment field. Excluded from baseline predictors.",
+    "ch1/post chemo +ln/total": "Post-treatment field. Excluded from baseline predictors.",
+    "ch1/surgery type": "Post-treatment field. Excluded from baseline predictors.",
+    "ch1/surgery date": "Post-treatment field. Excluded from baseline predictors.",
+    "ch1/treatment received (1=fac, 2=t/fac)": "Treatment metadata for provenance only."
+  }
+}

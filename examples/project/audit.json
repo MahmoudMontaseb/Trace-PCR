@@ -1,0 +1,94 @@
+{
+  "producer": "TRACE-pCR Preprocessing",
+  "reference": {
+    "file": "TRACE-pCR-main.zip",
+    "sha256": "5e25812e975e9f16954dc0f09b870f65ec5f84d429d2471317c8a378d7f3a8c3"
+  },
+  "probe_list_sha256": "18350621bacc15acc6628d4ac98537dcf760cdb9ee0c664e251bf0bfa0f28c8a",
+  "cohorts": {
+    "GSE41998": {
+      "status": "REVIEW",
+      "pcr_raw_counts": {
+        "<field absent>": 6,
+        "No": 184,
+        "Yes": 69,
+        "0": 20
+      }
+    },
+    "GSE20194": {
+      "status": "REVIEW",
+      "pcr_raw_counts": {
+        "RD": 222,
+        "pCR": 56
+      }
+    },
+    "GSE20271": {
+      "status": "REVIEW",
+      "pcr_raw_counts": {
+        "pCR": 26,
+        "RD": 152
+      }
+    },
+    "GSE32646": {
+      "status": "READY_FOR_AUDIT",
+      "pcr_raw_counts": {
+        "nCR": 88,
+        "pCR": 27
+      }
+    }
+  },
+  "unselected_studies": [],
+  "model_execution_authorized": false,
+  "status": "READY_FOR_AUDIT",
+  "review_requests": [],
+  "checks": {
+    "gsm_order_matches": true,
+    "samples_match_reference": true,
+    "exclusions_match_reference": true,
+    "label_mapping_report_matches_reference": true,
+    "expression_matches_reference": true
+  },
+  "overlap": {
+    "method": "Pearson on the top 2,000 variable probes, for overlap screening only",
+    "maximum": 0.7680345217097342,
+    "sample_ids": [
+      "GSM1030285",
+      "GSM505536"
+    ],
+    "n_probes": 2000,
+    "threshold": 0.95,
+    "status": "below_threshold"
+  },
+  "samples": 782,
+  "probes": 22215,
+  "starting_arrays": 850,
+  "exclusion_counts": {
+    "low-quality array": 34,
+    "pCR outcome missing": 26,
+    "extra array from same patient (kept one)": 8
+  },
+  "clinical_feature_columns": [
+    "ER",
+    "PR",
+    "HER2"
+  ],
+  "transformations": [
+    "Review mappings per cohort; use the project's frozen probe list.",
+    "Exclude missing pCR, then arrays below robust z=-4, then repeated patient arrays in metadata order.",
+    "Apply an independent inverse-normal rank transform to each array; no learned cross-sample normalization."
+  ],
+  "files": {
+    "samples.csv": {
+      "sha256": "01f27a6f69945bd0fe464492661e1b50a2ca87be28b971c88e51df1c1fdf7274"
+    },
+    "samples_all_with_exclusions.csv": {
+      "sha256": "b5d0fef619559192e09fa7370ae6201938b14751a29d5ea99acd786271c79e5b"
+    },
+    "expression.parquet": {
+      "sha256": "9925c7b48381d82ab5bf3fd902f6dff3eadf1d5bfad76aaa76d6b03b75e1521b"
+    },
+    "label_mapping_report.csv": {
+      "sha256": "3ebec15ed8e51db3ddfa626d8d1214343041c80194d8694dc85d007053c76265"
+    }
+  }
+}

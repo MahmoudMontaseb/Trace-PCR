@@ -1,0 +1,13 @@
+openai-agents==0.17.6
+openai==2.36.0
+mcp==1.30.0
+python-dotenv==1.2.4
+httpx[socks]==0.28.1
+pydantic==2.14.4
+numpy==2.4.6
+pandas==3.0.5
+scipy==1.17.1
+pyarrow==25.0.1
+starlette==1.10.0
+python-multipart==0.0.34
+uvicorn==0.54.0

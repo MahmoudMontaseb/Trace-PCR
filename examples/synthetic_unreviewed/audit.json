@@ -1,0 +1,177 @@
+{
+  "schema_version": "2.0",
+  "producer": "TRACE-pCR Intake",
+  "input": {
+    "file": "synthetic_unreviewed_series_matrix.txt",
+    "sha256": "76caedebd5c7fbca19292e2e046de0316503854a591c2e1f3d860c2e1ed73ef4",
+    "format": "geo_series_matrix",
+    "compression": "plain",
+    "geo_series_last_update": [],
+    "geo_series_matrix_reference": null
+  },
+  "model_execution_authorized": false,
+  "agent": {
+    "model": "openai/gpt-oss-20b",
+    "response_mode": "simulated_groq",
+    "transport": "mcp_stdio",
+    "tool_calls": [
+      "inspect_input",
+      "study_metadata",
+      "lookup_evidence",
+      "request_field_description"
+    ],
+    "tool_log": [
+      {
+        "tool": "inspect_input",
+        "kind": "mcp_stdio",
+        "arguments": {},
+        "status": "returned",
+        "result": {
+          "status": "INSPECTED",
+          "study_id": "GSE999999999",
+          "format": "geo_series_matrix",
+          "sample_count": 2,
+          "expression": {
+            "feature_count": 2,
+            "missing_cells": 0
+          },
+          "code_counts": {},
+          "reviewed_profile_sha256": null
+        }
+      },
+      {
+        "tool": "study_metadata",
+        "kind": "mcp_stdio",
+        "arguments": {},
+        "status": "returned",
+        "result": {
+          "status": "dictionary_missing",
+          "study_id": "GSE999999999",
+          "documented_sample_count": null,
+          "reviewed_targets": []
+        }
+      },
+      {
+        "tool": "lookup_evidence",
+        "kind": "mcp_stdio",
+        "arguments": {
+          "field": "ch1/posttherapy outcome",
+          "code": null
+        },
+        "status": "returned",
+        "result": {
+          "status": "field_unreviewed",
+          "review": "Supply the submitter's field definition and codebook for ch1/posttherapy outcome on this platform."
+        }
+      },
+      {
+        "tool": "request_field_description",
+        "kind": "function",
+        "arguments": {
+          "field": "ch1/posttherapy outcome",
+          "code": null,
+          "question": "What is the submitter's endpoint definition and codebook for ch1/posttherapy outcome?"
+        },
+        "status": "recorded"
+      }
+    ],
+    "proposed_mappings": null,
+    "evidence_requests": [
+      {
+        "field": "ch1/posttherapy outcome",
+        "code": null,
+        "question": "What is the submitter's endpoint definition and codebook for ch1/posttherapy outcome?"
+      }
+    ],
+    "run_issues": []
+  },
+  "status": "REVIEW",
+  "study_id": "GSE999999999",
+  "platforms": [
+    "GPL999999999"
+  ],
+  "study_description": {
+    "title": [
+      "SYNTHETIC FIXTURE: no reviewed dictionary"
+    ],
+    "summary": [
+      "Invented accessions, outcome codes and expression values for an intake test."
+    ],
+    "overall_design": [],
+    "type": [],
+    "pubmed_id": [],
+    "last_update_date": []
+  },
+  "endpoint_definition": null,
+  "source_processing": [],
+  "profile_version": null,
+  "profile_sha256": null,
+  "documented_sample_count": null,
+  "source_fields": {
+    "ch1/posttherapy outcome": {
+      "present_samples": 2
+    }
+  },
+  "evidence": {},
+  "applied_mappings": {},
+  "rejected_proposals": {},
+  "intentionally_excluded": {},
+  "raw_only_fields": {},
+  "baseline_predictor_candidates": [],
+  "raw_columns_from": {},
+  "unmapped_fields": [
+    "ch1/posttherapy outcome"
+  ],
+  "unresolved_values": [],
+  "review_questions": [],
+  "review_requests": [
+    "Which field in GSE999999999 is the outcome, how is it defined, and what do its codes mean on ['GPL999999999']? Supply a reviewed study/platform profile.",
+    "What are the definitions and collection time points for these unmapped fields: ch1/posttherapy outcome?",
+    "What is the submitter's endpoint definition and codebook for ch1/posttherapy outcome?"
+  ],
+  "pcr_raw_counts": {},
+  "checks": {
+    "sample_count": 2,
+    "feature_count": 2,
+    "sample_ids_same_order_in_outputs": true,
+    "sample_id_sets_match_source_and_outputs": true,
+    "exports_verified": true,
+    "input_metadata_reordered_by_gsm": true,
+    "unique_sample_ids": true,
+    "unique_feature_ids": true,
+    "expression_missing_cells": 0
+  },
+  "transformations": [
+    {
+      "action": "Join sample characteristics to expression columns by GSM accession",
+      "source": "input: !Sample_geo_accession and ID_REF header"
+    },
+    {
+      "action": "Extract characteristic tokens and preserve their original case and code",
+      "source": "input: !Sample_characteristics_ch*"
+    },
+    {
+      "action": "Trim and case-fold for evidence-backed lookups only",
+      "source": "applied_mappings"
+    },
+    {
+      "action": "Copy probe identifiers and expression values in original order into a gzip TSV",
+      "source": "input: Series Matrix expression table"
+    }
+  ],
+  "deferred_until_after_split": [
+    "scaling",
+    "learned imputation",
+    "learned batch correction",
+    "learned feature selection"
+  ],
+  "deferred_fit_scope": "Fit on the training split only. Apply the fitted parameters to held-out data.",
+  "files": {
+    "samples.tsv": {
+      "sha256": "27c552c6ab52ab7be513fb77e5f3171ce0a788577b8af53245c621dc03038af3"
+    },
+    "expression.tsv.gz": {
+      "sha256": "bcc9d8bbf07fd120097349c7f6de7ee668f83d49434af7a7779904b4b1c4981a"
+    }
+  }
+}

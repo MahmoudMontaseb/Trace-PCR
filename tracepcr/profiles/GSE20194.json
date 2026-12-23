@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "platforms": ["GPL96"],
+  "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20194/matrix/GSE20194_series_matrix.txt.gz",
+  "endpoint": "Endpoint D in the submitter's MAQC-II description: pCR indicates no residual invasive cancer in the breast or lymph nodes after neoadjuvant therapy; RD indicates residual invasive cancer.",
+  "documented_sample_count": 230,
+  "sources": {
+    "geo_series": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20194",
+      "locator": "Summary and Overall design: endpoint D definition and 230-case MAQC-II subset"
+    },
+    "geo_matrix": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20194/matrix/GSE20194_series_matrix.txt.gz",
+      "locator": "Sample characteristics ch1 (pcr_vs_rd), data processing and ID_REF table"
+    },
+    "geo_pcr": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM505496",
+      "locator": "Sample characteristic pcr_vs_rd: pCR, also present in the Series Matrix"
+    },
+    "geo_rd": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM505493",
+      "locator": "Sample characteristic pcr_vs_rd: RD, also present in the Series Matrix"
+    },
+    "supervisor_mapping": {
+      "file": "TRACE-pCR-main.zip!/TRACE-pCR-main/pCR_data_package/label_mapping_report.csv",
+      "locator": "GSE20194 rows documenting P and N for pathology ER, PR, and HER2"
+    }
+  },
+  "rules": {
+    "pcr_binary": {
+      "aliases": ["ch1/pcr_vs_rd"],
+      "transform": "lookup",
+      "values": {"pcr": "1", "rd": "0"},
+      "role": "outcome",
+      "evidence": ["geo_series", "geo_matrix", "geo_pcr", "geo_rd"]
+    },
+    "er_status": {
+      "aliases": ["ch1/er_status"],
+      "transform": "lookup",
+      "values": {"p": "positive", "n": "negative"},
+      "role": "baseline_candidate",
+      "evidence": ["geo_matrix", "supervisor_mapping"]
+    },
+    "pr_status": {
+      "aliases": ["ch1/pr_status"],
+      "transform": "lookup",
+      "values": {"p": "positive", "n": "negative"},
+      "role": "baseline_candidate",
+      "evidence": ["geo_matrix", "supervisor_mapping"]
+    },
+    "her2_status": {
+      "aliases": ["ch1/her2 status"],
+      "transform": "lookup",
+      "values": {"p": "positive", "n": "negative"},
+      "role": "baseline_candidate",
+      "evidence": ["geo_matrix", "supervisor_mapping"]
+    }
+  },
+  "excluded": {
+    "ch1/age": "Outside the endpoint-only profile.",
+    "ch1/bmngrd": "Outside the endpoint-only profile.",
+    "ch1/er": "Outside the endpoint-only profile.",
+    "ch1/her2 fish": "Outside the endpoint-only profile.",
+    "ch1/her2 ihc": "Outside the endpoint-only profile.",
+    "ch1/histology": "Outside the endpoint-only profile.",
+    "ch1/nbefore": "Outside the endpoint-only profile.",
+    "ch1/race": "Outside the endpoint-only profile.",
+    "ch1/tbefore": "Outside the endpoint-only profile.",
+    "ch1/tissue": "Outside the endpoint-only profile.",
+    "ch1/treatment code": "Treatment information is excluded from the baseline feature mapping.",
+    "ch1/treatments comments": "Treatment information is excluded from the baseline feature mapping."
+  }
+}

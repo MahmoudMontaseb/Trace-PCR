@@ -1,0 +1,11 @@
+!Series_geo_accession	GSE41998
+!Series_title	Synthetic schema test only, no patient data
+!Sample_geo_accession	GSM1	GSM2
+!Sample_series_id	GSE41998	GSE41998
+!Sample_platform_id	GPL571	GPL571
+!Sample_characteristics_ch1	complete pathological response following neoadjuvant chemotherapy: 0	complete pathological response following neoadjuvant chemotherapy: 1
+!Sample_characteristics_ch1	receptor status: unknown	receptor status: unknown
+!series_matrix_table_begin
+ID_REF	GSM1	GSM2
+probe1	1	2
+!series_matrix_table_end

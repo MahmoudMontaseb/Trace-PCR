@@ -1,0 +1,346 @@
+{
+  "schema_version": "2.0",
+  "producer": "TRACE-pCR Intake",
+  "input": {
+    "file": "GSE32646_series_matrix.txt.gz",
+    "sha256": "1a0f6c79a73982c51386da46cd9623a8daad0c124f89ccdd9d8a773d8212cc40",
+    "format": "geo_series_matrix",
+    "compression": "gzip",
+    "geo_series_last_update": [
+      "Jun 06 2022"
+    ],
+    "geo_series_matrix_reference": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32646/matrix/GSE32646_series_matrix.txt.gz"
+  },
+  "model_execution_authorized": false,
+  "agent": {
+    "model": "openai/gpt-oss-20b",
+    "response_mode": "live_groq",
+    "transport": "mcp_stdio",
+    "tool_calls": [
+      "inspect_input",
+      "study_metadata",
+      "submit_mapping"
+    ],
+    "tool_log": [
+      {
+        "tool": "inspect_input",
+        "kind": "mcp_stdio",
+        "arguments": {
+          "": " "
+        },
+        "status": "returned",
+        "result": {
+          "status": "INSPECTED",
+          "study_id": "GSE32646",
+          "format": "geo_series_matrix",
+          "sample_count": 115,
+          "expression": {
+            "feature_count": 54613,
+            "missing_cells": 0
+          },
+          "code_counts": {
+            "ch1/pathologic response pcr ncr": {
+              "nCR": 88,
+              "pCR": 27,
+              "field_absent": 0
+            },
+            "ch1/er status ihc": {
+              "positive": 71,
+              "negative": 44,
+              "field_absent": 0
+            },
+            "ch1/pr status ihc": {
+              "negative": 70,
+              "positive": 45,
+              "field_absent": 0
+            },
+            "ch1/her2 status fish": {
+              "negative": 81,
+              "positive": 34,
+              "field_absent": 0
+            }
+          },
+          "reviewed_profile_sha256": "8a8d62067787c871dbad5ed1181272c85a4f217a4bb19cffecb5e281de17f3e4",
+          "reviewed_alias_matches": {
+            "pcr_binary": "ch1/pathologic response pcr ncr",
+            "er_status": "ch1/er status ihc",
+            "pr_status": "ch1/pr status ihc",
+            "her2_status": "ch1/her2 status fish"
+          },
+          "fields_with_unresolved_codes": [],
+          "documented_sample_count": null
+        }
+      },
+      {
+        "tool": "study_metadata",
+        "kind": "mcp_stdio",
+        "arguments": {
+          "detailed": true
+        },
+        "status": "returned",
+        "result": {
+          "status": "reviewed",
+          "study_id": "GSE32646",
+          "documented_sample_count": null,
+          "reviewed_targets": [
+            "er_status",
+            "her2_status",
+            "pcr_binary",
+            "pr_status"
+          ]
+        }
+      },
+      {
+        "tool": "submit_mapping",
+        "kind": "function",
+        "arguments": {
+          "mappings": [
+            {
+              "target": "pcr_binary",
+              "source_field": "ch1/pathologic response pcr ncr"
+            },
+            {
+              "target": "er_status",
+              "source_field": "ch1/er status ihc"
+            },
+            {
+              "target": "pr_status",
+              "source_field": "ch1/pr status ihc"
+            },
+            {
+              "target": "her2_status",
+              "source_field": "ch1/her2 status fish"
+            }
+          ]
+        },
+        "status": "recorded_for_python_validation"
+      }
+    ],
+    "proposed_mappings": {
+      "pcr_binary": "ch1/pathologic response pcr ncr",
+      "er_status": "ch1/er status ihc",
+      "pr_status": "ch1/pr status ihc",
+      "her2_status": "ch1/her2 status fish"
+    },
+    "evidence_requests": [],
+    "run_issues": []
+  },
+  "status": "READY_FOR_AUDIT",
+  "study_id": "GSE32646",
+  "platforms": [
+    "GPL570"
+  ],
+  "study_description": {
+    "title": [
+      "GSTP1 expression predicts poor pathological complete response to neoadjuvant chemotherapy in ER-negative breast cancer"
+    ],
+    "summary": [
+      "The purpose of the present study was to investigate the association of glutathione S-transferase P1 (GSTP1) expression with resistance to neoadjuvant paclitaxel followed by 5-fluorouracil/epirubicin/cyclophosphamide (P-FEC) in human breast cancers. The relationship of GSTP1 expression and GSTP1 promoter hypermethylation with intrinsic subtypes was also investigated. In this study, primary breast cancer patients (n = 123, stage II-III) treated with neoadjuvant P-FEC were analyzed. Tumor samples were obtained by vacuum-assisted core biopsy before P-FEC. GSTP1 expression was determined using immunohistochemistry, GSTP1 promoter methylation index (MI) using bisulfite methylation assay and intrinsic subtypes using DNA microarray. The pathological complete response (pCR) rate was significantly higher in GSTP1-negative tumors (80.0%) than GSTP1-positive tumors (30.6%) (P = 0.009) among estrogen receptor (ER)-negative tumors but not among ER-positive tumors (P = 0.267). Multivariate analysis showed that GSTP1 was the only predictive factor for pCR (P = 0.013) among ER-negative tumors. Luminal A, luminal B and HER2-enriched tumors showed a significantly lower GSTP1 positivity than basal-like tumors (P = 0.002, P < 0.001 and P = 0.009, respectively), while luminal A, luminal B and HER2-enriched tumors showed a higher GSTP1 MI than basal-like tumors (P = 0.076, P < 0.001 and P < 0.001, respectively). In conclusion, these results suggest the possibility that GSTP1 expression can predict pathological response to P-FEC in ER-negative tumors but not in ER-positive tumors. Additionally, GSTP1 promoter hypermethylation might be implicated more importantly in the pathogenesis of luminal A, luminal B and HER2-enriched tumors than basal-like tumors."
+    ],
+    "overall_design": [
+      "Fresh frozen tumor samples obtained by vacuum-assisted core biopsy from one hundred and fifteen patients were subjected to RNA extraction and hybridization on Affymetrix microarrays."
+    ],
+    "type": [
+      "Expression profiling by array"
+    ],
+    "pubmed_id": [
+      "22320227"
+    ],
+    "last_update_date": [
+      "Jun 06 2022"
+    ],
+    "source": []
+  },
+  "endpoint_definition": "Study-submitted pathological response after neoadjuvant P-FEC, in ch1/pathologic response pcr ncr. The study distinguishes complete response (pCR) and non-complete response (nCR).",
+  "source_processing": [
+    "Probe intensities were quantified with Microarray Suite version 5.0 (MAS 5.0) using Affymetrix default analysis settings."
+  ],
+  "profile_version": 1,
+  "profile_sha256": "8a8d62067787c871dbad5ed1181272c85a4f217a4bb19cffecb5e281de17f3e4",
+  "documented_sample_count": null,
+  "source_fields": {
+    "ch1/age": {
+      "present_samples": 115
+    },
+    "ch1/clinical stage": {
+      "present_samples": 115
+    },
+    "ch1/clinical t stage": {
+      "present_samples": 115
+    },
+    "ch1/er status ihc": {
+      "present_samples": 115
+    },
+    "ch1/her2 status fish": {
+      "present_samples": 115
+    },
+    "ch1/histological grade": {
+      "present_samples": 115
+    },
+    "ch1/lymph node status": {
+      "present_samples": 115
+    },
+    "ch1/pathologic response pcr ncr": {
+      "present_samples": 115
+    },
+    "ch1/pr status ihc": {
+      "present_samples": 115
+    },
+    "ch1/tissue": {
+      "present_samples": 115
+    }
+  },
+  "evidence": {
+    "geo_series": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE32646",
+      "locator": "Study design and reported pathological response"
+    },
+    "geo_matrix": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32646/matrix/GSE32646_series_matrix.txt.gz",
+      "locator": "Sample characteristics ch1, data processing and ID_REF table"
+    },
+    "supervisor_mapping": {
+      "file": "TRACE-pCR-main.zip!/TRACE-pCR-main/pCR_data_package/label_mapping_report.csv",
+      "locator": "Rows for GSE32646 covering pCR and pathology receptor legends"
+    }
+  },
+  "applied_mappings": {
+    "pcr_binary": {
+      "source_field": "ch1/pathologic response pcr ncr",
+      "aliases": [
+        "ch1/pathologic response pcr ncr"
+      ],
+      "transform": "lookup",
+      "values": {
+        "pcr": "1",
+        "ncr": "0"
+      },
+      "role": "outcome",
+      "evidence": [
+        "geo_matrix",
+        "supervisor_mapping"
+      ]
+    },
+    "er_status": {
+      "source_field": "ch1/er status ihc",
+      "aliases": [
+        "ch1/er status ihc"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "supervisor_mapping"
+      ]
+    },
+    "pr_status": {
+      "source_field": "ch1/pr status ihc",
+      "aliases": [
+        "ch1/pr status ihc"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "supervisor_mapping"
+      ]
+    },
+    "her2_status": {
+      "source_field": "ch1/her2 status fish",
+      "aliases": [
+        "ch1/her2 status fish"
+      ],
+      "transform": "lookup",
+      "values": {
+        "positive": "positive",
+        "negative": "negative"
+      },
+      "role": "baseline_candidate",
+      "evidence": [
+        "geo_matrix",
+        "supervisor_mapping"
+      ]
+    }
+  },
+  "rejected_proposals": {},
+  "intentionally_excluded": {
+    "ch1/age": "Outside the reviewed pathology and expression feature set.",
+    "ch1/clinical stage": "Outside the reviewed pathology and expression feature set.",
+    "ch1/clinical t stage": "Outside the reviewed pathology and expression feature set.",
+    "ch1/histological grade": "Outside the reviewed pathology and expression feature set.",
+    "ch1/lymph node status": "Outside the reviewed pathology and expression feature set.",
+    "ch1/tissue": "Outside the reviewed pathology and expression feature set."
+  },
+  "raw_only_fields": {},
+  "baseline_predictor_candidates": [
+    "er_status",
+    "pr_status",
+    "her2_status"
+  ],
+  "raw_columns_from": {
+    "pcr_binary": "ch1/pathologic response pcr ncr",
+    "er_status": "ch1/er status ihc",
+    "pr_status": "ch1/pr status ihc",
+    "her2_status": "ch1/her2 status fish"
+  },
+  "unmapped_fields": [],
+  "unresolved_values": [],
+  "review_questions": [],
+  "review_requests": [],
+  "pcr_raw_counts": {
+    "nCR": 88,
+    "pCR": 27
+  },
+  "checks": {
+    "sample_count": 115,
+    "feature_count": 54613,
+    "sample_ids_same_order_in_outputs": true,
+    "sample_id_sets_match_source_and_outputs": true,
+    "exports_verified": true,
+    "input_metadata_reordered_by_gsm": false,
+    "unique_sample_ids": true,
+    "unique_feature_ids": true,
+    "expression_missing_cells": 0
+  },
+  "transformations": [
+    {
+      "action": "Join sample characteristics to expression columns by GSM accession",
+      "source": "input: !Sample_geo_accession and ID_REF header"
+    },
+    {
+      "action": "Extract characteristic tokens and preserve their original case and code",
+      "source": "input: !Sample_characteristics_ch*"
+    },
+    {
+      "action": "Trim and case-fold for evidence-backed lookups only",
+      "source": "applied_mappings"
+    },
+    {
+      "action": "Copy probe identifiers and expression values in original order into a gzip TSV",
+      "source": "input: Series Matrix expression table"
+    }
+  ],
+  "deferred_until_after_split": [
+    "scaling",
+    "learned imputation",
+    "learned batch correction",
+    "learned feature selection"
+  ],
+  "deferred_fit_scope": "Fit on the training split only. Apply the fitted parameters to held-out data.",
+  "files": {
+    "samples.tsv": {
+      "sha256": "8e555690b2e165d7760db17654c3d4a4b5149b55fa915d428330c598ba7355a5"
+    },
+    "expression.tsv.gz": {
+      "sha256": "78ccc355bb3a5fcf1383bf8a4a44403bf8ae4e5b35a845ad8c5536fb491725ac"
+    }
+  }
+}

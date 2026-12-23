@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+.vscode/
+__pycache__/
+*.py[cod]
+data/*
+!data/GSE*_series_matrix.txt.gz
+models/
+runs/
+*.zip

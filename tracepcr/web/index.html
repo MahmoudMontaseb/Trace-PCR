@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f3"><title>TRACE · GEO study workspace</title><link rel="icon" href="/assets/trace.ico?v=6"><link rel="stylesheet" href="/assets/style.css?v=48"><script src="/assets/app.js?v=48" defer></script><link rel="stylesheet" href="/assets/workspace.css?v=48"></head>
+<body>
+<aside id="rail">
+  <div class="wordmark"><svg viewBox="0 0 36 36" width="23" height="23" aria-hidden="true"><rect width="23" height="23" rx="10" fill="#11483f"/><path d="M9 29C11 12 25 24 27 7M8 23C9 10 22 19 24 6" stroke="#ffce89" stroke-linecap="round" stroke-width="2.4" fill="none"/><circle cx="12" cy="10" r="2.2" fill="white"/><circle cx="24" cy="26" r="2.2" fill="white"/></svg>TRACE</div>
+  <button class="new" id="new"><i data-icon="plus"></i>New workspace</button>
+  <button class="nav" id="browse"><i data-icon="library"></i>Study library</button>
+  <div id="history"></div>
+  <div class="rail-foot"><i data-icon="monitor"></i><div>Intake workspace<small>Saved on this server</small></div></div>
+</aside>
+<main>
+  <header><button id="menu" aria-label="Toggle sidebar"><i data-icon="sidebar"></i></button><span class="mobile-brand">TRACE</span><span class="crumb">Research workspace</span><strong id="chat-title"></strong><div id="chat-actions" hidden><button id="files">Files</button><button id="share">Share summary</button></div></header>
+  <div id="scroll"><div class="content">
+    <section id="welcome">
+      <h1>Prepare study data</h1>
+      <p>Choose a study, drop a matrix file or paste a GEO link below.</p>
+      <button id="drop" type="button">
+        <svg id="helix" viewBox="0 0 500 210" aria-hidden="true"></svg>
+        <svg class="upload-icon" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>
+        <strong>Drop files here or <u>browse</u></strong>
+        <small>TXT, TSV or GZ · Up to 4 files, 200 MB each</small>
+      </button>
+      <div class="shelf"><h2>Study library</h2><button id="all" type="button">Select all four</button></div>
+      <div id="shelf"></div>
+    </section>
+    <section id="thread" hidden></section>
+    <div id="attachment" hidden><p id="attachment-count" class="meta" aria-live="polite"></p><div id="attachment-list"></div></div>
+    <form id="composer">
+      <textarea id="prompt" dir="auto" rows="2" maxlength="1200" aria-label="Message the intake agent" placeholder="Ask the intake agent about your study…"></textarea>
+      <div class="controls"><div class="inputs"><span id="source-hint"></span><input id="file" type="file" accept=".gz,.txt,.tsv" multiple hidden></div>
+      <div class="actions"><select id="mode" aria-label="Agent mode" form="composer"><option value="auto">Auto (Groq first)</option><option value="gemini">Gemini</option><option value="cloud">Groq → Gemini</option><option value="live">Groq only</option><option value="local">Local Qwen</option><option value="demo">Simulation (no AI)</option></select><button id="send" type="submit" title="Send message" aria-label="Send message"><span id="send-label">Inspect studies</span><i data-icon="send"></i></button></div></div>
+    </form>
+    <small id="privacy"></small><p id="feedback" role="status"></p>
+  </div></div>
+</main>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="section-head"><h2 id="library-title">Study library</h2><form method="dialog"><button type="submit" aria-label="Close study library">×</button></form></div>
+  <div id="studies"></div>
+  <div class="dialog-actions" id="study-actions"><span class="meta" id="library-count"></span><button type="button" id="select-all">Select all four</button><button type="button" id="study-done">Done</button></div>
+</dialog>
+<dialog id="options" aria-labelledby="options-title"><div class="section-head"><h2 id="options-title">Intake options</h2><form method="dialog"><button aria-label="Close">×</button></form></div><div id="option-list"></div></dialog>
+<dialog id="edit-chat"><form id="edit-form"><label for="edit-name" id="edit-label"></label><input id="edit-name" maxlength="100" list="projects"><datalist id="projects"></datalist><div class="dialog-actions"><button type="button" id="cancel-edit">Cancel</button><button type="submit">Save</button></div></form></dialog>
+<dialog id="file-list"><div class="section-head"><h2>Study files</h2><form method="dialog"><button aria-label="Close">×</button></form></div><div id="file-links"></div></dialog>
+<dialog id="delete-chat" aria-labelledby="delete-title">
+  <h2 id="delete-title">Remove intake?</h2>
+  <p id="delete-description"></p>
+  <form method="dialog" class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button id="confirm-delete" value="delete">Remove intake</button></form>
+</dialog>
+</body></html>
+
